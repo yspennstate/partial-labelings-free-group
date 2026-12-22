@@ -1,0 +1,246 @@
+\documentclass[11pt]{article}
+\pdfgentounicode=1
+\input{glyphtounicode}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Fr}{\operatorname{Free}}
+
+\title{Decidability, rank-preserving completion, and Borel obstructions for extending partial labelings on the free group}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the extension of partial labelings for local labeling problems on free continuous actions of the rank-two free group \(\F_2\), motivated by the Borel hierarchy of locally checkable labeling problems studied by Weilacher. On the universal compact free zero-dimensional Polish \(\F_2\)-space \(Q\) built as the countable product of proper three-coloring shifts, we prove four results for nearest-neighbor constraints \((R_a,R_b)\): first, for any clopen partial labeling given by finite tables, both orbitwise extendability and the finiteness of all unassigned components in the generator graph are decidable; second, on any free continuous zero-dimensional Polish \(\F_2\)-action, if an orbitwise extendable partial labeling has \(\Delta^0_\beta\) fibers (\(1\le\beta<\omega_1\)) and finite unassigned generator components, then it extends to a total solution with \(\Delta^0_\beta\) fibers; third, orbitwise extendability alone does not imply Borel extendability, even for a clopen partial labeling of a rule admitting a constant solution, and no uniform finite-ball depth bound depends solely on the output relations; fourth, the nearest-neighbor hypothesis in the rank-preserving completion theorem is sharp, as a radius-two rule admits a clopen orbitwise extendable partial labeling with singleton unassigned generator components and no Borel completion.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 03E15; Secondary 37B10, 05C15, 68Q17.
+
+\noindent\textit{Keywords.} Descriptive combinatorics, locally checkable labelings, Borel hierarchy, free group actions, decidability, Bernoulli shift.
+
+\section{Introduction and setup}\label{sec:intro}
+
+\leavevmode\phantomsection\label{nt:grp_s1}Let \(\Gamma=\F_2=\langle a,b\rangle\) be the free group on two generators with identity \(e\), and let \(\mathcal{S}=\{a,a^{-1},b,b^{-1}\}\) be its symmetric generating set. In descriptive combinatorics, locally checkable labeling problems (LCLs) on Cayley graphs of free groups are classified by the topological or Borel complexity of their solutions; Weilacher~\cite{weilacher} proved that the Baire-class hierarchy of LCL solutions on \(\F_n\) (\(n\ge 2\)) is strictly increasing at every finite level and asked for its exact stabilization ordinal. When constructing solutions in stages—for instance, by exhausting a space by partial labelings of bounded Borel rank—a basic question is when a partial labeling on a free \(\Gamma\)-action extends to a total solution without raising its Borel complexity.
+
+\leavevmode\phantomsection\label{nt:rule_s1}A \emph{nearest-neighbor rule} over a finite discrete alphabet \(A\) is specified by two binary relations \(R_a,R_b\subseteq A^2\); for inverse generators we set \(R_{a^{-1}}=\{(v,w):(w,v)\in R_a\}\) and \(R_{b^{-1}}=\{(v,w):(w,v)\in R_b\}\). On a free \(\Gamma\)-space \(X\), a total map \(f:X\to A\) is a \emph{solution} if \((f(x),f(sx))\in R_s\) for every \(x\in X\) and \(s\in\mathcal{S}\). A \emph{partial labeling} is a map \(u:D\to A\) defined on a subset \(D\subseteq X\); it is \emph{orbitwise extendable} if its restriction to each \(\Gamma\)-orbit extends to a solution on that orbit. For a countable ordinal \(1\le\beta<\omega_1\), let \(\Sigma^0_\beta(X)\), \(\Pi^0_\beta(X)\), and \(\Delta^0_\beta(X)=\Sigma^0_\beta(X)\cap\Pi^0_\beta(X)\) denote the standard Borel pointclasses on a zero-dimensional Polish space \(X\), starting from the open sets \(\Sigma^0_1(X)\) (so \(\Delta^0_1(X)\) consists of the clopen sets).
+
+\section{The universal compact free zero-dimensional action}\label{sec:universal}
+
+For a finite set \(K\), equip the shift space \(K^\Gamma\) with the product topology and left action \((gy)(t)=y(tg)\) for \(g,t\in\Gamma\). Following the separation-by-coordinates construction of Elek~\cite{elek} and Bernshteyn~\cite{berns}, we record the universal compact free zero-dimensional Polish \(\Gamma\)-space.
+
+\begin{proposition}\label{prop:cantor}
+\leavevmode\phantomsection\label{nt:Q_s2}For each nonidentity \(g\in\Gamma\setminus\{e\}\), let \(Q_g\subseteq\{0,1,2\}^\Gamma\) be the compact subshift defined by \(y(t)\ne y(gt)\) for all \(t\in\Gamma\), and set
+\[
+Q=\prod_{g\in\Gamma\setminus\{e\}} Q_g
+\]
+with the diagonal \(\Gamma\)-action. Then \(Q\) is a nonempty compact free zero-dimensional Polish \(\Gamma\)-space, and every free continuous \(\Gamma\)-action on a zero-dimensional Polish space \(X\) admits a continuous \(\Gamma\)-equivariant map \(X\to Q\). Moreover, for every finite subset \(H\subseteq\Gamma\setminus\{e\}\), the projection \(Q\to Q_H:=\prod_{g\in H} Q_g\) is surjective.
+\end{proposition}
+
+\begin{proof}
+To construct a continuous equivariant map \(X\to Q_g\) for a fixed \(g\ne e\), consider the Schreier graph on \(X\) with edges \(\{x,gx\}\), which has maximum degree at most two. We claim that any clopen subspace \(Y\subseteq X\) admits a clopen maximal independent set for this graph (compare~\cite[Lemma~2.2]{berns}). Because the action is free and continuous on a zero-dimensional Polish space, each \(x\in Y\) has a clopen neighborhood disjoint from its translates by \(g\) and \(g^{-1}\); passing to a countable subcover and taking successive differences yields a countable partition \(Y=\bigsqcup_{n\ge 0} V_n\) into clopen independent sets. Define \(I_0=V_0\) and recursively
+\[
+I_{n+1}=I_n\cup\Bigl(V_{n+1}\setminus\bigl(gI_n\cup g^{-1}I_n\bigr)\Bigr).
+\]
+Each \(I_n\) is clopen and independent. Putting \(I=\bigcup_{n\ge 0}I_n\), we have \(I\cap V_n=I_n\cap V_n\) and \((Y\setminus I)\cap V_n=(V_n\setminus I_n)\), so both \(I\) and \(Y\setminus I\) are open, hence \(I\) is clopen and maximal independent in \(Y\).
+
+Taking a clopen maximal independent set \(C_0\subseteq X\) and a clopen maximal independent set \(C_1\subseteq X\setminus C_0\), every point of \(C_2:=X\setminus(C_0\cup C_1)\) has a neighbor in \(C_0\) and a neighbor in \(C_1\) and therefore has no neighbor in \(C_2\). Thus \(c_g:X\to\{0,1,2\}\) sending \(C_j\) to \(j\) is a continuous proper three-coloring of the \(g\)-graph, and \(x\mapsto(t\mapsto c_g(tx))\) is a continuous equivariant map \(X\to Q_g\). Taking the product over \(g\in\Gamma\setminus\{e\}\) yields a continuous equivariant map \(X\to Q\). Applying this to the discrete regular action of \(\Gamma\) on itself shows that \(Q\) is nonempty; if \(gx=x\) in \(Q\) for \(g\ne e\), then the \(Q_g\)-coordinate \(y\) satisfies \(y(e)=y(g)\), contradicting the definition of \(Q_g\), so \(Q\) is free. Finally, any \(z\in Q_H\) extends to an element of \(Q\) by choosing an independent element of \(Q_g\) for each \(g\notin H\), so \(Q\to Q_H\) is surjective.
+\end{proof}
+
+\section{Decidability of orbitwise extendability and finite components}\label{sec:decidable}
+
+Fix a nearest-neighbor rule \((R_a,R_b)\) on \(A\) and a partial labeling \(u:D\to A\) on a free \(\Gamma\)-space \(X\). For \(E\subseteq A\) and \(s\in\mathcal{S}\), write
+\[
+R_s^{-1}[E]=\{v\in A:\exists w\in E\text{ with }(v,w)\in R_s\}.
+\]
+Set \(L_0(x)=\{u(x)\}\) for \(x\in D\) and \(L_0(x)=A\) for \(x\notin D\).
+
+\begin{lemma}\label{lem:boundary-lists}
+Define inductively for \(m\ge 0\) and \(x\in X\)
+\begin{equation}\label{eq:list-iter}
+L_{m+1}(x)=L_m(x)\cap\bigcap_{s\in\mathcal{S}} R_s^{-1}\bigl[L_m(sx)\bigr].
+\end{equation}
+Then for every \(x\in X\), the intersection \(\bigcap_{m\ge 0} L_m(x)\) equals the set of labels at \(x\) realized by solutions on the orbit \(\Gamma x\) that extend \(u|_{\Gamma x\cap D}\). In particular, \(u\) is orbitwise extendable if and only if \(L_m(x)\ne\varnothing\) for all \(x\in X\) and all \(m\ge 0\).
+\end{lemma}
+
+\begin{proof}
+Every orbit solution extending \(u\) survives~\eqref{eq:list-iter} by induction on \(m\). Conversely, let \(v\in\bigcap_{m\ge 0} L_m(x)\). For each \(s\in\mathcal{S}\) and each \(m\ge 0\), the set \(\{w\in L_m(sx):(v,w)\in R_s\}\) is finite, nonempty, and nested as \(m\) increases, so its intersection over \(m\) contains some \(w_s\in\bigcap_{m\ge 0} L_m(sx)\) with \((v,w_s)\in R_s\). Because \(\Gamma=\F_2\) is free, the Cayley graph of the orbit \(\Gamma x\) is a \(4\)-regular tree. Rooting this tree at \(x\), assigning \(v\) at \(x\), and extending recursively by distance from the root using the surviving lists at each child satisfies every parent edge (and every prescribed label in \(D\)) because every non-root vertex has a unique parent. Since \(A\) is finite, nonempty nested subsets of \(A\) have nonempty intersection, giving the last assertion.
+\end{proof}
+
+A clopen partial labeling \(u:D\to A\) on \(Q\) is given by finite tables if there exist a finite set \(H\subseteq\Gamma\setminus\{e\}\) and a finite window \(W_0\subseteq\Gamma\) such that membership \(x\in D\) and the value \(u(x)\) depend only on the coordinates \((x_g(t))_{g\in H,\,t\in W_0}\).
+
+\begin{theorem}\label{thm:boundary-decidable}
+For a nearest-neighbor rule \((R_a,R_b)\) on a finite alphabet \(A\) and a clopen partial labeling \(u:D\to A\) on \(Q\) given by finite tables, both of the following properties are decidable from the tables and \((R_a,R_b)\):
+\begin{enumerate}
+\item \(u\) is orbitwise extendable on \(Q\);
+\item every connected component of the unassigned set \(Q\setminus D\) in the generator graph is finite.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:block_s3}Choose a reduced-word radius \(r_0\ge 1\) so that the ball \(B_{r_0}\subseteq\Gamma\) contains the table window \(W_0\), the identity \(e\), and every word in \(H\). Recode \(Q_H\) as a nearest-neighbor subshift over the finite alphabet \(B\) of valid \(Q_H\)-patterns on \(B_{r_0}\) (those obeying the \(Q_g\)-color constraints for all \(g\in H\) on \(B_{r_0}\)), equipped with the four input overlap relations \(T_s\subseteq B^2\) (\(s\in\mathcal{S}\)) defined by \((p,q)\in T_s\) if and only if \(q(w)=p(ws)\) for all \(w\in B_{r_0}\) with \(ws\in B_{r_0}\). Each block \(t\in B\) determines an explicit unassigned flag \(\mathrm{un}(t)\in\{0,1\}\) and an allowed output list \(J(t)\subseteq A\), equal to \(\{u(x)\}\) when \(\mathrm{un}(t)=0\) and to \(A\) when \(\mathrm{un}(t)=1\).
+
+Repeatedly delete from \(B\) any block \(t\) that has no neighbor \(t'\) with \((t,t')\in T_s\) for some \(s\in\mathcal{S}\). Let \(B'\subseteq B\) be the surviving alphabet. Because the Cayley graph of \(\Gamma\) is a tree, every finite connected subtree labeled by \(B'\) respecting \((T_s)\) extends outward one vertex at a time to a full configuration in the input shift, hence to an element of \(Q_H\), which lifts to \(Q\) by \cref{prop:cantor}. Conversely, every point of \(Q\) produces a configuration whose blocks survive trimming. (Note that \(B'=\varnothing\) is impossible because \(Q\) is nonempty.)
+
+For a finite rooted tree labeled by \(B'\) respecting \((T_s)\), its \emph{root output list} is the set of labels in \(A\) attained at the root by output labelings respecting \((R_s)\) and \(J(\cdot)\) on the tree. If the root has input block \(t\in B'\) and child branches in directions \(s\) with child input blocks \(t_s\) and child root output lists \(E_s\), then because the child subtrees are disjoint, the root output list equals
+\begin{equation}\label{eq:root-list}
+J(t)\cap\bigcap_{s\text{ present}} R_s^{-1}[E_s],\qquad (t,t_s)\in T_s.
+\end{equation}
+For each \(d\in\mathcal{S}\), maintain a set \(\mathcal{M}_d\subseteq B'\times 2^A\) of reachable pairs \((t,E)\) realized by finite rooted \(B'\)-trees missing the \(d\)-branch at the root. Initialize each \(\mathcal{M}_d\) with all singleton trees \(\{(t,J(t)):t\in B'\}\). Repeatedly add to \(\mathcal{M}_d\) all pairs \((t,E)\) obtained via~\eqref{eq:root-list} by adjoining at most one branch in each direction \(s\in\mathcal{S}\setminus\{d\}\) using a child pair \((t_s,E_s)\in\mathcal{M}_{s^{-1}}\) with \((t,t_s)\in T_s\). This monotone process terminates in finitely many steps with at most \(4|B'|2^{|A|}\) pairs altogether. By induction on height and tree grafting, \(\mathcal{M}_d\) is the exact set of pairs realized by finite \(B'\)-trees missing the \(d\)-edge.
+
+Now compute the set \(\mathcal{M}_{\mathrm{all}}\) of unrestricted root pairs using~\eqref{eq:root-list} over all four directions \(s\in\mathcal{S}\) with children in \(\mathcal{M}_{s^{-1}}\). Every \((t,E)\in\mathcal{M}_{\mathrm{all}}\) is realized by a finite \(B'\)-tree, which extends to a point of \(Q\); thus if some \((t,\varnothing)\in\mathcal{M}_{\mathrm{all}}\), then \(u\) fails to extend on that orbit. Conversely, if no pair in \(\mathcal{M}_{\mathrm{all}}\) has \(E=\varnothing\), then on every orbit of \(Q\) every finite ball around a root admits a valid output extension. By compactness of \(A^\Gamma\), every orbit admits a full extension, so \(u\) is orbitwise extendable. This decides~(1).
+
+For~(2), form the finite directed graph \(G_{\mathrm{un}}\) whose vertices are pairs \((t,\ell)\) with \(t\in B'\), \(\mathrm{un}(t)=1\), and \(\ell\in\mathcal{S}\) (recording the last traversed generator). Include a directed edge \((t,\ell)\to(t',s)\) whenever \(s\ne\ell^{-1}\), \(\mathrm{un}(t')=1\), and \((t,t')\in T_s\). Mark as start vertices all \((t',s)\) reached by a single permitted step \((t,t')\in T_s\) with \(\mathrm{un}(t)=\mathrm{un}(t')=1\). Since every unassigned component is a locally finite tree, an infinite unassigned component contains a reduced infinite ray, which visits some vertex of \(G_{\mathrm{un}}\) twice and hence produces a directed cycle reachable from a start vertex. Conversely, a reachable directed cycle generates arbitrarily long reduced paths of unassigned blocks in \(B'\); since every reduced path has distinct sites in the Cayley tree, trimming extends each finite path to the input shift, and by compactness (after translating the first site to \(e\)) and \cref{prop:cantor} there is a point of \(Q\) whose orbit contains an infinite unassigned ray. Thus all unassigned components are finite if and only if \(G_{\mathrm{un}}\) has no directed cycle reachable from a start vertex, deciding~(2).
+\end{proof}
+
+\section{Rank-preserving completion under finite components}\label{sec:completion}
+
+\begin{proposition}\label{prop:finite-boundary}
+Let \(1\le\beta<\omega_1\), let \(X\) be a free continuous \(\Gamma\)-action on a zero-dimensional Polish space, and let \((R_a,R_b)\) be a nearest-neighbor rule on \(A\). Suppose \(u:D\to A\) is an orbitwise extendable partial labeling whose fibers \(u^{-1}(v)\) (\(v\in A\)) all lie in \(\Delta^0_\beta(X)\), and suppose every connected component of \(X\setminus D\) in the generator graph is finite. Then \(u\) extends to a total solution \(f:X\to A\) with all fibers in \(\Delta^0_\beta(X)\). In particular, on \(Q\) the two finite tests of \cref{thm:boundary-decidable} give a sufficient condition for a clopen partial labeling to admit a continuous completion.
+\end{proposition}
+
+\begin{proof}
+Since \(X\) is zero-dimensional and Polish, recording membership in a countable clopen basis yields a continuous injection \(\iota:X\hookrightarrow\{0,1\}^\N\). This induces a strict total order \(\prec\) on \(X\) via the lexicographic order on \(\{0,1\}^\N\); for any two distinct group elements \(g_1\ne g_2\), freeness implies \(g_1 x\ne g_2 x\) for all \(x\in X\), so the set \(\{x\in X:g_1 x\prec g_2 x\}\) is clopen (decided by the first differing coordinate of \(\iota\)). Fix a linear order on the finite alphabet \(A\).
+
+In each finite connected component \(C\) of \(X\setminus D\), list its vertices in increasing \(\prec\)-order and choose the lexicographically first assignment \(C\to A\) that satisfies all internal edge constraints of \((R_a,R_b)\) within \(C\) and all boundary edge constraints against the assigned labels on \(\partial C\subseteq D\). Orbitwise extendability guarantees that at least one such assignment exists, and because the selection depends only on the set \(C\), its \(\prec\)-order, and the boundary values on \(\partial C\), the resulting map \(f:X\to A\) is well defined. Edges inside \(D\) already satisfy \((R_a,R_b)\) by orbitwise extendability, and there are no edges between distinct unassigned components because the rule is nearest-neighbor; hence \(f\) is a total solution extending \(u\).
+
+To bound the Borel rank of \(f\), note that \(D=\bigcup_{v\in A} u^{-1}(v)\) and \(X\setminus D\) both lie in \(\Delta^0_\beta(X)\). For any \(x\in X\setminus D\), its component has the form \(Kx\) for a finite connected subset \(K\subseteq\Gamma\) containing \(e\), with exterior generator boundary \(\partial K=\{sg:g\in K,\,s\in\mathcal{S}\}\setminus K\). The event that \(Kx\) is the full unassigned component of \(x\), with a prescribed boundary labeling on \((\partial K)x\) and a prescribed \(\prec\)-ordering of \(Kx\), is a finite intersection of \(\Delta^0_\beta(X)\) sets and clopen order comparisons, hence lies in \(\Delta^0_\beta(X)\). Because there are only countably many finite connected shapes \(K\), boundary labelings, and orderings, each fiber \(f^{-1}(v)\) is the union of \(u^{-1}(v)\) and a countable union of \(\Delta^0_\beta(X)\) sets, hence lies in \(\Sigma^0_\beta(X)\). Its complement is the finite union of the other fibers \(f^{-1}(w)\) (\(w\ne v\)), so \(f^{-1}(v)\in\Delta^0_\beta(X)\).
+\end{proof}
+
+\section{Borel obstructions, unbounded depth, and sharpness}\label{sec:obstructions}
+
+\begin{theorem}\label{thm:boundary-obstruction}
+On \(Q\) there exist a nearest-neighbor rule \((R_a,R_b)\) admitting a constant solution and a clopen partial labeling \(u:D\to A\) that is orbitwise extendable but admits no Borel completion.
+\end{theorem}
+
+\begin{proof}
+Let \(A=\{0,1,M,*\}\) and define
+\[
+R_a=A^2\setminus\{(0,0),(1,1)\},\qquad
+R_b=A^2\setminus\{(M,M),(M,*),(*,M)\}.
+\]
+The constant labeling \(*\) is a solution. Define \(D\subseteq Q\) to be the clopen set of points whose \(Q_b\)-coordinate at \(e\) equals \(0\), and set \(u(x)=M\) for all \(x\in D\). Because \(Q_b\) consists of proper three-colorings of the \(b\)-edges, no \(b\)-edge has both endpoints in \(D\). On any individual orbit, alternate \(0\) and \(1\) along every bi-infinite \(a\)-line and then overwrite every vertex in \(D\) with \(M\); every \(a\)-edge remains valid under \(R_a\) (even if one or both endpoints are \(M\)), and every \(b\)-edge joins either two bits in \(\{0,1\}\) or one bit and one \(M\), satisfying \(R_b\). Thus \(u\) is orbitwise extendable.
+
+To rule out a Borel completion, let \(X_0=\Fr(\{0,1\}^\Gamma)\) be the free part of the binary Bernoulli shift with the fair product probability measure \(\nu\). For each nonidentity \(g\in\Gamma\setminus\{e\}\), the set \(\{x\in\{0,1\}^\Gamma:gx=x\}\) has \(\nu\)-measure zero because equality forces identical values on the infinitely many independent coordinates along \(\langle g\rangle\); hence \(\nu(X_0)=1\), and \(X_0\) is a \(\Gamma\)-invariant \(G_\delta\) (hence zero-dimensional Polish) subspace. Moreover, for any two finite-support cylinder sets \(C,C'\), the translates \(a^{2n}C\) are independent of \(C'\) for all sufficiently large \(n\), so \(a^2\) is mixing (hence ergodic) on \((X_0,\nu)\).
+
+Let \(\chi_b:\Gamma\to\Z/2\Z\) be the homomorphism sending \(a\mapsto 0\) and \(b\mapsto 1\), and equip \(X_0\times(\Z/2\Z)\) with the free continuous action \(g(x,i)=(gx,\,i+\chi_b(g))\). Choose a continuous equivariant map \(\Phi:X_0\times(\Z/2\Z)\to Q\) by \cref{prop:cantor}, and modify only its \(Q_b\)-coordinate to the configuration \(t\mapsto i+\chi_b(t)\in\{0,1\}\subseteq\{0,1,2\}\). Because \(\chi_b(bt)=1+\chi_b(t)\pmod{2}\) and \(i+\chi_b(tg)=(i+\chi_b(g))+\chi_b(t)\), the modified map \(\Phi':X_0\times(\Z/2\Z)\to Q\) is still continuous and equivariant. The preimage \((\Phi')^{-1}(D)\) is precisely the slice \(X_0\times\{0\}\).
+
+Suppose \(f:Q\to A\) were a Borel completion of \(u\), and set \(f_0=f\circ\Phi'\). Every point \((x,1)\) in the slice \(X_0\times\{1\}\) has \(b\)-neighbor \(b(x,1)=(bx,0)\in(\Phi')^{-1}(D)\) labeled \(M\), so \(R_b\) forces \(f_0(x,1)\in\{0,1\}\). Since \(a\) preserves \(X_0\times\{1\}\), the relation \(R_a\) forces \(E_0=\{x\in X_0:f_0(x,1)=0\}\) and \(E_1=\{x\in X_0:f_0(x,1)=1\}\) to be complementary Borel sets exchanged by \(a\). Therefore \(\nu(E_0)=\nu(E_1)=1/2\) while \(a^2 E_0=E_0\), contradicting ergodicity of \(a^2\) on \((X_0,\nu)\).
+\end{proof}
+
+\begin{proposition}[No output-only depth bound]\label{prop:no-depth}
+There is a nearest-neighbor rule \((R_a,R_b)\) on \(\{0,1\}\) such that for every integer \(r\ge 0\), there exists a clopen partial labeling \(u_r\) on \(Q\) whose restriction to every radius-\(r\) ball in every orbit extends to a valid labeling of that ball, yet \(u_r\) is not orbitwise extendable.
+\end{proposition}
+
+\begin{proof}
+Take \(A=\{0,1\}\) with \(R_a=\{(0,0),(1,1)\}\) (equality along \(a\)-edges) and \(R_b=A^2\) (unconstrained along \(b\)-edges). Fix \(r\ge 0\) and an integer \(N>2r\). Because \(Q\) is free and zero-dimensional, choosing a point \(x_0\in Q\) and separating it from the finitely many distinct translates \(a^{N+k}x_0\) (\(|k|\le 2r\)) produces a nonempty clopen neighborhood \(U\subseteq Q\) disjoint from \(a^{N+k}U\) for all \(|k|\le 2r\). Define \(u_r\) on the disjoint clopen union \(U\sqcup a^N U\) by \(u_r=0\) on \(U\) and \(u_r=1\) on \(a^N U\). No \(0\)-pin and \(1\)-pin on the same \(a\)-line lie within distance \(2r\), and the intersection of any radius-\(r\) Cayley ball with an \(a\)-line is connected and has diameter at most \(2r\), so every radius-\(r\) ball contains at most one pinned value on each \(a\)-line and therefore admits a constant-per-\(a\)-line valid labeling. However, for any \(x\in U\), the full \(a\)-line through \(x\) carries conflicting pins at \(x\) and \(a^N x\), so \(u_r\) is not orbitwise extendable.
+\end{proof}
+
+\begin{proposition}[Sharpness of the nearest-neighbor hypothesis]\label{prop:non-nn}
+There exists a finite-window local rule of radius two on \(\Gamma\) admitting a constant solution, together with a clopen orbitwise extendable partial labeling on \(Q\) whose unassigned set in the generator graph consists solely of isolated singletons, that admits no Borel completion.
+\end{proposition}
+
+\begin{proof}
+Let \(U_0\subseteq Q\) be the clopen set of points whose \(Q_a\)- and \(Q_b\)-coordinates at \(e\) are both \(0\). Because both \(Q_a\) and \(Q_b\) are proper colorings, \(U_0\) is independent in the Cayley generator graph of \(\Gamma\), so every connected component of \(U_0\) in the generator graph is a singleton. Take the alphabet \(A_2=\{0,1,M,N,*\}\) and impose two finite-window rules at every vertex \(x\):
+\begin{enumerate}
+\item if the label at \(bx\) is \(N\), then the label at \(x\) lies in \(\{0,1\}\);
+\item if both labels at \(x\) and \(a^2 x\) lie in \(\{0,1\}\), then they are distinct.
+\end{enumerate}
+The constant labeling \(*\) is a valid solution. Define a clopen partial labeling on \(Q\setminus U_0\) by assigning \(N\) on \(bU_0\) (disjoint from \(U_0\) since \(U_0\) is \(b\)-independent) and \(M\) on \(Q\setminus(U_0\cup bU_0)\). On each orbit, alternating \(0\) and \(1\) along every \(a^2\)-coset and overwriting \(Q\setminus U_0\) with the prescribed values \(N\) and \(M\) satisfies both constraints, so the partial labeling is orbitwise extendable.
+
+To rule out a Borel completion, let \(\chi:\Gamma\to\Z/2\Z\) send both \(a\) and \(b\) to \(1\), and consider the free continuous action \(g(x,i)=(gx,\,i+\chi(g))\) on \(X_0\times(\Z/2\Z)\). Modify a continuous equivariant map \(X_0\times(\Z/2\Z)\to Q\) from \cref{prop:cantor} in both the \(Q_a\)- and \(Q_b\)-coordinates by setting both to \(t\mapsto i+\chi(t)\). The preimage of \(U_0\) is precisely the slice \(X_0\times\{0\}\), and every point \((x,0)\) has \(b\)-neighbor \((bx,1)\) pinned to \(N\), forcing its label into \(\{0,1\}\). Because \(a^2\) preserves \(X_0\times\{0\}\), any Borel completion pulls back to a Borel proper two-coloring of the \(a^2\)-lines of \(X_0\). Its two color classes are exchanged by \(a^2\) (hence have equal \(\nu\)-measure \(1/2\)) and are invariant under \(a^4\), contradicting the mixing and ergodicity of \(a^4\) on \((X_0,\nu)\).
+\end{proof}
+
+\begin{remark}\label{rem:window-graph}
+If one replaces the generator graph in \cref{prop:finite-boundary} by the \emph{window-interaction graph} joining two unassigned vertices whenever they lie together in a translated test window of a general finite-window rule, then finiteness of all components of that interaction graph restores the exact rank-preserving completion proof of \cref{prop:finite-boundary}.
+\end{remark}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item For a nearest-neighbor rule \((R_a,R_b)\) on \(\F_2\) and a clopen partial labeling on \(Q\) given by finite tables, is the existence of a \emph{continuous} (or Borel) completion decidable from the tables and \((R_a,R_b)\)?
+\item Does there exist an explicit nearest-neighbor rule and a clopen orbitwise extendable partial labeling on \(Q\) that admits a Borel completion of Baire class \(2\) (or higher) but admits no continuous or Baire class \(1\) completion?
+\item How does the stabilization ordinal of the Baire-class hierarchy for LCLs on \(\F_2\) in~\cite{weilacher} behave when restricted to clopen partial-labeling completion problems on \(Q\)?
+\end{enumerate}
+
+\section*{Code and data availability}
+No computer code is required for the proofs. The source files and the compiled paper are at \url{https://github.com/yspennstate/partial-labelings-free-group}. This work used Math Brain (\url{https://github.com/yspennstate/math-brain-public}). The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work was done with over a hundred AI agents, OpenAI Codex, Claude (Anthropic), and Gemini (Google), connected to Math Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the project, its goals and its list of problems, from which the study of local labeling problems on \(\F_2\) inspired by~\cite{weilacher} was taken, and directed the work of the agents. Results known before this work are the Baire-class hierarchy of LCLs on free groups of Weilacher~\cite{weilacher}, the proper Cantor-coloring universal action framework of Elek~\cite{elek}, and the clopen independent-set lemma of Bernshteyn~\cite{berns}, as cited; \cref{thm:boundary-decidable,prop:finite-boundary,thm:boundary-obstruction,prop:no-depth,prop:non-nn} and their proofs are new. Over a hundred AI agents across OpenAI Codex, Claude (Anthropic), and Gemini (Google) developed proofs and prepared manuscripts in this research program at different times, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}.
+For the present paper an OpenAI Codex agent developed the tree-automaton decision procedure, rank-preserving completion theorem, and Bernoulli obstruction, a second OpenAI Codex agent independently audited the proofs and constructed the self-contained independent-set proof in \cref{prop:cantor} and the finite-window counterexample in \cref{prop:non-nn}, and Gemini (Google) and Claude (Anthropic) agents prepared the manuscript and verified the citations.
+No proof assistant was used. The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem[Ber23]{berns} A.~Bernshteyn, \emph{Probabilistic constructions in continuous combinatorics and a bridge to distributed algorithms}, Adv.\ Math.\ 415 (2023), 108895. \url{https://arxiv.org/abs/2102.08797}.
+
+\bibitem[Ele18]{elek} G.~Elek, \emph{On universal continuous actions on the Cantor set}, arXiv:1803.05461, 2018. \url{https://arxiv.org/abs/1803.05461}.
+
+\bibitem[Wei26]{weilacher} F.~Weilacher, \emph{LCLs in the Borel hierarchy}, arXiv:2601.19046, 2026. \url{https://arxiv.org/abs/2601.19046}.
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework: public description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.39\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.21\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+$\Gamma, \F_2, a, b, e, \mathcal{S}$ & Free group $\F_2=\langle a,b\rangle$, identity $e$, symmetric generating set $\mathcal{S}$ & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:grp_s1]{p.~\pageref*{nt:grp_s1}}} \\
+$A, R, R_a, R_b, R_s$, $u, D, X, v$ & Alphabet $A$, relations $R_a,R_b,R_s$, partial map $u:D\to A$, space $X$, label $v$ & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:rule_s1]{p.~\pageref*{nt:rule_s1}}} \\
+$\Sigma^0_\beta, \Pi^0_\beta, \Delta^0_\beta, \omega_1$ & Borel pointclasses at countable rank $\beta$ and first uncountable ordinal $\omega_1$ & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:rule_s1]{p.~\pageref*{nt:rule_s1}}} \\
+$Q, Q_g, Q_H, H$ & Universal compact free action $Q$, proper $3$-coloring factors $Q_g$, finite product $Q_H$ & \mbox{\cref{sec:universal}} & Prop.~\ref*{prop:cantor}, \mbox{\hyperref[nt:Q_s2]{p.~\pageref*{nt:Q_s2}}} \\
+$V_n, I_0, I_n, I$, $C_0, C_1, C_2, c_g$ & Clopen cells $V_n$, stages $I_0,I_n$, independent sets $I,C_0,C_1,C_2$, $3$-coloring $c_g$ & \mbox{\cref{sec:universal}} & Prop.~\ref*{prop:cantor}, \mbox{\hyperref[prop:cantor]{p.~\pageref*{prop:cantor}}} \\
+$R_s^{-1}[E], L_0, L_m$ & Inverse-edge preimage of $E\subseteq A$ and surviving label lists $L_0(x), L_m(x)$ & \mbox{\cref{sec:decidable}} & (\ref*{eq:list-iter}), \mbox{\hyperref[eq:list-iter]{p.~\pageref*{eq:list-iter}}} \\
+$W_0, B_{r_0}, B, B', T_s$ & Table window $W_0$, word ball $B_{r_0}$, block alphabets $B,B'$, overlap relations $T_s$ & \mbox{\cref{sec:decidable}} & Thm.~\ref*{thm:boundary-decidable}, \mbox{\hyperref[nt:block_s3]{p.~\pageref*{nt:block_s3}}} \\
+$\mathrm{un}(t), J(t), \mathcal{M}_d$, $\mathcal{M}_{\mathrm{all}}, G_{\mathrm{un}}$ & Unassigned flag, initial list $J(t)$, reachable sets $\mathcal{M}_d,\mathcal{M}_{\mathrm{all}}$, ray graph $G_{\mathrm{un}}$ & \mbox{\cref{sec:decidable}} & Thm.~\ref*{thm:boundary-decidable}, \mbox{\hyperref[eq:root-list]{p.~\pageref*{eq:root-list}}} \\
+$\iota, \prec, C, K, \partial K$ & Injection $\iota$, lexicographic order $\prec$, component $C$, shape $K$, boundary $\partial K$ & \mbox{\cref{sec:completion}} & Prop.~\ref*{prop:finite-boundary}, \mbox{\hyperref[prop:finite-boundary]{p.~\pageref*{prop:finite-boundary}}} \\
+$\Fr, X_0, \nu, \chi_b$, $\Phi, \Phi', f_0$ & Free Bernoulli shift $X_0$, measure $\nu$, homomorphism $\chi_b$, maps $\Phi,\Phi',f_0$ & \mbox{\cref{sec:obstructions}} & Thm.~\ref*{thm:boundary-obstruction}, \mbox{\hyperref[thm:boundary-obstruction]{p.~\pageref*{thm:boundary-obstruction}}} \\
+$r, u_r, U$ & Ball radius $r$, partial labeling $u_r$, separating clopen neighborhood $U\subseteq Q$ & \mbox{\cref{sec:obstructions}} & Prop.~\ref*{prop:no-depth}, \mbox{\hyperref[prop:no-depth]{p.~\pageref*{prop:no-depth}}} \\
+$U_0, A_2, \chi$ & Independent clopen set $U_0$, five-label alphabet $A_2$, parity homomorphism $\chi$ & \mbox{\cref{sec:obstructions}} & Prop.~\ref*{prop:non-nn}, \mbox{\hyperref[prop:non-nn]{p.~\pageref*{prop:non-nn}}} \\
+\end{longtable}
+\end{document}
